@@ -281,6 +281,7 @@ main {
 .events-title::after { background: var(--accent-pink); }
 .crafts-title::after { background: var(--green); }
 .kits-title::after { background: var(--teal); }
+.printables-title::after { background: linear-gradient(90deg, var(--accent-pink), var(--orange), var(--yellow)); }
 .gallery-title::after { background: var(--orange); }
 
 .grid {
@@ -904,6 +905,131 @@ ul.custom-bullet li:nth-child(4n)::before { background-color: var(--teal); }
   width: auto;
   height: auto;
   border-radius: 16px;
+}
+
+/* ==========================================
+   Printable Crafts Online Store Section
+   ========================================== */
+.printables-section {
+  margin-bottom: 5rem;
+  scroll-margin-top: 110px;
+}
+
+.printables-card {
+  background-color: var(--bg-white);
+  border-radius: 24px;
+  padding: 2.8rem 2.5rem;
+  box-shadow: 0 12px 30px var(--shadow-color);
+  border: 3px dashed var(--accent-pink);
+  margin: 0 auto;
+  max-width: 950px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.printables-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, var(--accent-pink), var(--orange), var(--yellow), var(--green), var(--teal));
+}
+
+.printables-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.2rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.1rem;
+}
+
+.printable-feature-item {
+  background-color: var(--bg-cream);
+  padding: 1rem 1.5rem;
+  border-radius: 18px;
+  border: 2px dashed rgba(230, 0, 103, 0.28);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--primary-navy);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.printable-feature-item:nth-child(5n+2) { border-color: rgba(0, 162, 232, 0.35); }
+.printable-feature-item:nth-child(5n+3) { border-color: rgba(255, 210, 0, 0.65); }
+.printable-feature-item:nth-child(5n+4) { border-color: rgba(28, 168, 35, 0.35); }
+.printable-feature-item:nth-child(5n+5) { border-color: rgba(255, 127, 39, 0.35); }
+
+.printable-feature-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px var(--shadow-color);
+}
+
+.printable-feature-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.printables-cta-wrapper {
+  background: linear-gradient(135deg, rgba(230, 0, 103, 0.06) 0%, rgba(255, 210, 0, 0.14) 100%);
+  padding: 1.8rem 1.5rem;
+  border-radius: 18px;
+  border: 2px dashed var(--yellow);
+}
+
+.printables-cta-btn {
+  display: inline-block;
+  background-color: var(--accent-pink);
+  color: var(--text-light);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  padding: 1.1rem 2.6rem;
+  border-radius: 50px;
+  box-shadow: 0 8px 20px rgba(230, 0, 103, 0.3);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+}
+
+.printables-cta-btn:hover {
+  background-color: #d0005c;
+  color: var(--text-light);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 26px rgba(230, 0, 103, 0.42);
+}
+
+.printables-cta-btn:active {
+  transform: translateY(-1px) scale(1.01);
+}
+
+@media (max-width: 768px) {
+  .printables-card {
+    padding: 2rem 1.25rem;
+  }
+  .printables-features {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+  .printable-feature-item {
+    justify-content: center;
+    font-size: 1.05rem;
+    padding: 0.85rem 1.2rem;
+  }
+  .printables-cta-btn {
+    font-size: 1.15rem;
+    padding: 0.95rem 1.8rem;
+    width: 100%;
+  }
 }
 
 
